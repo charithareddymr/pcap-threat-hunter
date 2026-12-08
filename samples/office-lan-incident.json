@@ -1,0 +1,218 @@
+{
+  "tool": "pcap-threat-hunter",
+  "version": "1.0.0",
+  "stats": {
+    "packets": 1303,
+    "hosts": 571,
+    "duration_s": 939.6
+  },
+  "findings": [
+    {
+      "detector": "beaconing",
+      "severity": "high",
+      "techniques": [
+        "T1071"
+      ],
+      "summary": "10.0.0.23 connected to 203.0.113.50:443/tcp 15 times every 60.0s (jitter 2%)",
+      "src": "10.0.0.23",
+      "dst": "203.0.113.50",
+      "first_seen": 1767225700.169427,
+      "last_seen": 1767226539.829745,
+      "evidence": {
+        "events": 15,
+        "mean_interval_s": 59.98,
+        "jitter_cv": 0.016,
+        "port": 443,
+        "protocol": "tcp"
+      }
+    },
+    {
+      "detector": "port_scan",
+      "severity": "high",
+      "techniques": [
+        "T1046"
+      ],
+      "summary": "10.0.0.66 probed 151 TCP ports on 10.0.0.20 in 3.0s; open: 22, 80, 445",
+      "src": "10.0.0.66",
+      "dst": "10.0.0.20",
+      "first_seen": 1767225740.0,
+      "last_seen": 1767225743.0,
+      "evidence": {
+        "ports_probed": 151,
+        "open_ports": [
+          22,
+          80,
+          445
+        ],
+        "closed_ports": 148,
+        "sample_ports": [
+          2,
+          5,
+          15,
+          20,
+          22,
+          29,
+          30,
+          63,
+          80,
+          83,
+          87,
+          89,
+          105,
+          106,
+          123,
+          124,
+          131,
+          134,
+          135,
+          143
+        ]
+      }
+    },
+    {
+      "detector": "arp_spoofing",
+      "severity": "high",
+      "techniques": [
+        "T1557.002"
+      ],
+      "summary": "10.0.0.1 was claimed by de:ad:be:ef:00:66 after 00:11:22:33:44:01; 12 ARP packets from the new MAC",
+      "src": "de:ad:be:ef:00:66",
+      "dst": "10.0.0.1",
+      "first_seen": 1767225800.0,
+      "last_seen": 1767225822.0,
+      "evidence": {
+        "ip": "10.0.0.1",
+        "original_mac": "00:11:22:33:44:01",
+        "new_mac": "de:ad:be:ef:00:66",
+        "arp_packets": 12,
+        "other_ips_claimed_by_new_mac": []
+      }
+    },
+    {
+      "detector": "cleartext_credentials",
+      "severity": "high",
+      "techniques": [
+        "T1040"
+      ],
+      "summary": "FTP password sent in cleartext from 10.0.0.31 to 10.0.0.5:21: password W*******",
+      "src": "10.0.0.31",
+      "dst": "10.0.0.5",
+      "first_seen": 1767225860.2,
+      "last_seen": 1767225860.2,
+      "evidence": {
+        "service": "FTP",
+        "kind": "FTP password",
+        "username": "",
+        "password": "W*******"
+      }
+    },
+    {
+      "detector": "syn_flood",
+      "severity": "high",
+      "techniques": [
+        "T1499.001"
+      ],
+      "summary": "601 SYNs to 10.0.0.10:80, peaking at 251/s, from 476 source IPs; 0% of handshakes completed (likely spoofed sources)",
+      "src": "",
+      "dst": "10.0.0.10",
+      "first_seen": 1767225900.0,
+      "last_seen": 1767226202.396,
+      "evidence": {
+        "syns": 601,
+        "peak_rate_per_s": 251.0,
+        "unique_sources": 476,
+        "handshake_completion": 0.002
+      }
+    },
+    {
+      "detector": "cleartext_credentials",
+      "severity": "high",
+      "techniques": [
+        "T1040"
+      ],
+      "summary": "HTTP Basic auth sent in cleartext from 10.0.0.31 to 10.0.0.10:80: user 'itadmin', password P*******",
+      "src": "10.0.0.31",
+      "dst": "10.0.0.10",
+      "first_seen": 1767225900.03,
+      "last_seen": 1767225900.03,
+      "evidence": {
+        "service": "HTTP",
+        "kind": "HTTP Basic auth",
+        "username": "itadmin",
+        "password": "P*******"
+      }
+    },
+    {
+      "detector": "dns_tunneling",
+      "severity": "high",
+      "techniques": [
+        "T1071.004",
+        "T1048"
+      ],
+      "summary": "50 unique subdomains of exfil-demo.net (avg 53 chars, entropy 3.82 bits/char); 2,540 characters of data in query names",
+      "src": "10.0.0.23",
+      "dst": "exfil-demo.net",
+      "first_seen": 1767226000.0,
+      "last_seen": 1767226039.2,
+      "evidence": {
+        "domain": "exfil-demo.net",
+        "unique_subdomains": 50,
+        "avg_subdomain_length": 52.8,
+        "avg_entropy": 3.82,
+        "txt_or_null_share": 1.0,
+        "encoded_characters": 2540,
+        "sample": [
+          "00f37dae73674dba246a5860501ed7540053c056d6651ef0.22.x",
+          "087610cdeb0f4131bf10e69b565c4555f5f49d0b43bfb7b0.41.x",
+          "0a64054c4da13b1595f587dac027a8e4b7c8e19863c353b8.13.x"
+        ]
+      }
+    },
+    {
+      "detector": "host_sweep",
+      "severity": "medium",
+      "techniques": [
+        "T1018"
+      ],
+      "summary": "10.0.0.66 sent ICMP echo requests to 40 hosts (ping sweep)",
+      "src": "10.0.0.66",
+      "dst": "",
+      "first_seen": 1767225720.05,
+      "last_seen": 1767225722.0,
+      "evidence": {
+        "method": "icmp",
+        "hosts": 40,
+        "sample_hosts": [
+          "10.0.0.1",
+          "10.0.0.2",
+          "10.0.0.3",
+          "10.0.0.4",
+          "10.0.0.5",
+          "10.0.0.6",
+          "10.0.0.7",
+          "10.0.0.8",
+          "10.0.0.9",
+          "10.0.0.10"
+        ]
+      }
+    },
+    {
+      "detector": "cleartext_credentials",
+      "severity": "medium",
+      "techniques": [
+        "T1040"
+      ],
+      "summary": "FTP username sent in cleartext from 10.0.0.31 to 10.0.0.5:21: user 'backup_admin'",
+      "src": "10.0.0.31",
+      "dst": "10.0.0.5",
+      "first_seen": 1767225860.1,
+      "last_seen": 1767225860.1,
+      "evidence": {
+        "service": "FTP",
+        "kind": "FTP username",
+        "username": "backup_admin",
+        "password": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "pcap-threat-hunter: office-lan-incident.pcap",
+  "versions": {
+    "layer": "4.5",
+    "navigator": "4.9.1",
+    "attack": "15"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques observed in a packet capture by pcap-threat-hunter",
+  "gradient": {
+    "colors": [
+      "#ffe766",
+      "#ff6666"
+    ],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1018",
+      "tactic": "discovery",
+      "score": 1,
+      "comment": "10.0.0.66 sent ICMP echo requests to 40 hosts (ping sweep)"
+    },
+    {
+      "techniqueID": "T1040",
+      "tactic": "credential-access",
+      "score": 3,
+      "comment": "FTP password sent in cleartext from 10.0.0.31 to 10.0.0.5:21: password W*******; HTTP Basic auth sent in cleartext from 10.0.0.31 to 10.0.0.10:80: user 'itadmin', password P*******; FTP username sent in cleartext from 10.0.0.31 to 10.0.0.5:21: user 'backup_admin'"
+    },
+    {
+      "techniqueID": "T1046",
+      "tactic": "discovery",
+      "score": 1,
+      "comment": "10.0.0.66 probed 151 TCP ports on 10.0.0.20 in 3.0s; open: 22, 80, 445"
+    },
+    {
+      "techniqueID": "T1048",
+      "tactic": "exfiltration",
+      "score": 1,
+      "comment": "50 unique subdomains of exfil-demo.net (avg 53 chars, entropy 3.82 bits/char); 2,540 characters of data in query names"
+    },
+    {
+      "techniqueID": "T1071",
+      "tactic": "command-and-control",
+      "score": 1,
+      "comment": "10.0.0.23 connected to 203.0.113.50:443/tcp 15 times every 60.0s (jitter 2%)"
+    },
+    {
+      "techniqueID": "T1071.004",
+      "tactic": "command-and-control",
+      "score": 1,
+      "comment": "50 unique subdomains of exfil-demo.net (avg 53 chars, entropy 3.82 bits/char); 2,540 characters of data in query names"
+    },
+    {
+      "techniqueID": "T1499.001",
+      "tactic": "impact",
+      "score": 1,
+      "comment": "601 SYNs to 10.0.0.10:80, peaking at 251/s, from 476 source IPs; 0% of handshakes completed (likely spoofed sources)"
+    },
+    {
+      "techniqueID": "T1557.002",
+      "tactic": "credential-access",
+      "score": 1,
+      "comment": "10.0.0.1 was claimed by de:ad:be:ef:00:66 after 00:11:22:33:44:01; 12 ARP packets from the new MAC"
+    }
+  ]
+}

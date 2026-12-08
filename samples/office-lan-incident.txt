@@ -1,0 +1,22 @@
+pcap-threat-hunter 1.0.0: 1,303 packets, 571 IPv4 hosts, 940s of traffic
+
+[HIGH  ] 00:01:40  beaconing              10.0.0.23 connected to 203.0.113.50:443/tcp 15 times every 60.0s (jitter 2%)
+                   ATT&CK: T1071 Application Layer Protocol
+[HIGH  ] 00:02:20  port_scan              10.0.0.66 probed 151 TCP ports on 10.0.0.20 in 3.0s; open: 22, 80, 445
+                   ATT&CK: T1046 Network Service Discovery
+[HIGH  ] 00:03:20  arp_spoofing           10.0.0.1 was claimed by de:ad:be:ef:00:66 after 00:11:22:33:44:01; 12 ARP packets from the new MAC
+                   ATT&CK: T1557.002 Adversary-in-the-Middle: ARP Cache Poisoning
+[HIGH  ] 00:04:20  cleartext_credentials  FTP password sent in cleartext from 10.0.0.31 to 10.0.0.5:21: password W*******
+                   ATT&CK: T1040 Network Sniffing
+[HIGH  ] 00:05:00  syn_flood              601 SYNs to 10.0.0.10:80, peaking at 251/s, from 476 source IPs; 0% of handshakes completed (likely spoofed sources)
+                   ATT&CK: T1499.001 Endpoint Denial of Service: OS Exhaustion Flood
+[HIGH  ] 00:05:00  cleartext_credentials  HTTP Basic auth sent in cleartext from 10.0.0.31 to 10.0.0.10:80: user 'itadmin', password P*******
+                   ATT&CK: T1040 Network Sniffing
+[HIGH  ] 00:06:40  dns_tunneling          50 unique subdomains of exfil-demo.net (avg 53 chars, entropy 3.82 bits/char); 2,540 characters of data in query names
+                   ATT&CK: T1071.004 Application Layer Protocol: DNS, T1048 Exfiltration Over Alternative Protocol
+[MEDIUM] 00:02:00  host_sweep             10.0.0.66 sent ICMP echo requests to 40 hosts (ping sweep)
+                   ATT&CK: T1018 Remote System Discovery
+[MEDIUM] 00:04:20  cleartext_credentials  FTP username sent in cleartext from 10.0.0.31 to 10.0.0.5:21: user 'backup_admin'
+                   ATT&CK: T1040 Network Sniffing
+
+9 findings: 7 high, 2 medium
